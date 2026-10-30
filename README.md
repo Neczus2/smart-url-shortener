@@ -42,7 +42,18 @@ smart-url-shortener/
    
 
 3. Run the application:
-  
+   
    python main.py
+   
+
+## Screenshots
+
+Here are some screenshots of the application in action:
+
+![Screenshot 1](1.png)
+![Screenshot 2](2.png)
+![Screenshot 3](3.png)
+![Screenshot 4](4.png)
+![Screenshot 5](5.png)
   
 
