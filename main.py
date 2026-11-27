@@ -1,5 +1,6 @@
+import sys
 import webbrowser
-from url_shortener import load_data, save_data, shorten_url, record_click, generate_qr
+from url_shortener import DataLoadError, load_data, save_data, shorten_url, record_click, generate_qr
 from analytics import display_analytics
 
 def list_aliases(data):
@@ -26,7 +27,11 @@ def resolve_alias(data, text):
     return text if text in data else None
 
 def main():
-    data = load_data()
+    try:
+        data = load_data()
+    except DataLoadError as error:
+        print(f"Error: {error} The application stopped. The data file was left unchanged.", file=sys.stderr)
+        return 1
     
     while True:
         print("\n=== SMART URL SHORTENER ===")
@@ -41,7 +46,7 @@ def main():
         
         if choice == "1":
             url = input("Enter URL: ").strip()
-            custom = input("Enter custom alias (optional, press Enter to skip): ").strip()
+            custom = input("Enter custom alias (optional, press Enter to skip): ")
             try:
                 alias = shorten_url(data, url, custom if custom else None)
                 save_data(data)
@@ -104,4 +109,4 @@ def main():
             print("\nInvalid choice. Please choose between 1 and 6.")
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
